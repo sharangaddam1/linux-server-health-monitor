@@ -1,0 +1,9 @@
+# Default line endings for cross-platform safety (Windows / Linux / macOS)
+* text=auto
+*.sh text eol=lf
+*.conf text eol=lf
+*.cron text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+Makefile text eol=lf
+logrotate/* text eol=lf

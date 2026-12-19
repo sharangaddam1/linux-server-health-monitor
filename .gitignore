@@ -1,0 +1,16 @@
+# Logs & generated reports
+logs/*.log
+reports/*.md
+reports/*.txt
+!logs/.gitkeep
+!reports/.gitkeep
+
+# Local alert secrets (never commit real webhooks!)
+config/secrets.env
+.env
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/

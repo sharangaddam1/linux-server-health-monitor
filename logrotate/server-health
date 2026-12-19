@@ -1,0 +1,16 @@
+# ==============================================================================
+# Logrotate configuration for Linux Server Health Monitor
+# Copy to: /etc/logrotate.d/server-health
+# Prevents monitor logs from filling up the disk over time.
+# ==============================================================================
+
+/opt/linux-server-health-monitor/logs/*.log {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 root adm
+    copytruncate
+}

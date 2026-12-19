@@ -1,0 +1,14 @@
+# ==============================================================================
+# Cron Schedule for Linux Server Health Monitor
+# Replace /opt/linux-server-health-monitor with your actual project path.
+# Install with: crontab cron/server-health.cron
+# ==============================================================================
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+
+# Run health check every 15 minutes and append output to log file
+*/15 * * * * cd /opt/linux-server-health-monitor && ./scripts/health_monitor.sh --save-report >> logs/cron.log 2>&1
+
+# Run a daily summary report at 08:00 AM
+0 8 * * * cd /opt/linux-server-health-monitor && ./scripts/health_monitor.sh --save-report --no-color >> logs/daily-summary.log 2>&1
