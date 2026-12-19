@@ -1,0 +1,35 @@
+name: CI Checks
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Make scripts executable
+        run: chmod +x scripts/*.sh tests/*.sh
+
+      - name: Check Bash syntax
+        run: |
+          for f in scripts/*.sh tests/*.sh; do
+            bash -n "$f"
+          done
+
+      - name: Run ShellCheck linter
+        run: shellcheck -x -e SC1091 scripts/*.sh tests/*.sh
+
+      - name: Run live host tests
+        run: ./tests/smoke_test.sh
+
+      - name: Upload generated health report
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-health-report
+          path: reports/*.md
